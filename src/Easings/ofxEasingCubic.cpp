@@ -1,13 +1,19 @@
 #include "ofxEasingCubic.h"
 
 float ofxEasingCubic::easeIn (float t,float b , float c, float d) const {
-	return c*(t/=d)*t*t + b;
+	const float normalized = t / d;
+	return c * normalized * normalized * normalized + b;
 }
 float ofxEasingCubic::easeOut(float t,float b , float c, float d) const {
-	return c*((t=t/d-1)*t*t + 1) + b;
+	const float normalized = t / d - 1;
+	return c * (normalized * normalized * normalized + 1) + b;
 }
 
 float ofxEasingCubic::easeInOut(float t,float b , float c, float d) const {
-	if ((t/=d/2) < 1) return c/2*t*t*t + b;
-	return c/2*((t-=2)*t*t + 2) + b;
+	float normalized = t / (d / 2);
+	if (normalized < 1) {
+		return c / 2 * normalized * normalized * normalized + b;
+	}
+	normalized -= 2;
+	return c / 2 * (normalized * normalized * normalized + 2) + b;
 }

@@ -2,17 +2,23 @@
 
 float ofxEasingBack::easeIn (float t,float b , float c, float d) const {
 	float s = 1.70158f;
-	float postFix = t/=d;
-	return c*(postFix)*t*((s+1)*t - s) + b;
+	const float normalized = t / d;
+	return c * normalized * normalized * ((s + 1) * normalized - s) + b;
 }
 float ofxEasingBack::easeOut(float t,float b , float c, float d) const {
 	float s = 1.70158f;
-	return c*((t=t/d-1)*t*((s+1)*t + s) + 1) + b;
+	const float normalized = t / d - 1;
+	return c * (normalized * normalized * ((s + 1) * normalized + s) + 1) + b;
 }
 
 float ofxEasingBack::easeInOut(float t,float b , float c, float d) const {
-	float s = 1.70158f;
-	if ((t/=d/2) < 1) return c/2*(t*t*(((s*=(1.525f))+1)*t - s)) + b;
-	float postFix = t-=2;
-	return c/2*((postFix)*t*(((s*=(1.525f))+1)*t + s) + 2) + b;
+	const float s = 1.70158f * 1.525f;
+	float normalized = t / (d / 2);
+	if (normalized < 1) {
+		return c / 2 * normalized * normalized
+			* ((s + 1) * normalized - s) + b;
+	}
+	normalized -= 2;
+	return c / 2 * (normalized * normalized
+		* ((s + 1) * normalized + s) + 2) + b;
 }

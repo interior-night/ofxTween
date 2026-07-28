@@ -1,13 +1,21 @@
 #include "ofxEasingQuint.h"
 
 float ofxEasingQuint::easeIn (float t,float b , float c, float d)  const{
-	return c*(t/=d)*t*t*t*t + b;
+	const float normalized = t / d;
+	return c * normalized * normalized * normalized * normalized * normalized + b;
 }
 float ofxEasingQuint::easeOut(float t,float b , float c, float d)  const{
-	return c*((t=t/d-1)*t*t*t*t + 1) + b;
+	const float normalized = t / d - 1;
+	return c * (normalized * normalized * normalized * normalized * normalized + 1) + b;
 }
 
 float ofxEasingQuint::easeInOut(float t,float b , float c, float d)  const{
-	if ((t/=d/2) < 1) return c/2*t*t*t*t*t + b;
-	return c/2*((t-=2)*t*t*t*t + 2) + b;
+	float normalized = t / (d / 2);
+	if (normalized < 1) {
+		return c / 2 * normalized * normalized * normalized
+			* normalized * normalized + b;
+	}
+	normalized -= 2;
+	return c / 2 * (normalized * normalized * normalized
+		* normalized * normalized + 2) + b;
 }
